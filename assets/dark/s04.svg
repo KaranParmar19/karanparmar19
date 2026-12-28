@@ -5,9 +5,9 @@
       :root { --rule: #444444; --muted: #777777; --accent: #AAAAAA; --ghost: #2A2A2A; }
     }
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-    .draw { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 760; stroke-dashoffset: 760; animation: d 1.3s cubic-bezier(.6,0,.2,1) .2s forwards; }
+    .draw { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 760; stroke-dashoffset: 760; animation: d 0.7s cubic-bezier(.22,1,.36,1) 2.86s forwards; }
     @keyframes d { to { stroke-dashoffset: 0; } }
-    .f { opacity: 0; animation: f .8s ease .1s forwards; }
+    .f { opacity: 0; animation: f 0.5s cubic-bezier(.16,1,.3,1) 2.82s forwards; }
     @keyframes f { to { opacity: 1; } }
     .tick { opacity: 1; }
     @keyframes p { 0%,100%{opacity:1} 50%{opacity:1} }

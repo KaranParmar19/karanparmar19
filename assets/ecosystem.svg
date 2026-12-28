@@ -13,17 +13,12 @@
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
     .node { fill: none; stroke: var(--rule); stroke-width: 1; }
     .nodeC { fill: none; stroke: var(--rule); stroke-width: 1; }
-    .wire { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 500; stroke-dashoffset: 500; animation: draw 1.6s cubic-bezier(.6,0,.2,1) forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    .w1{animation-delay:.2s}.w2{animation-delay:.32s}.w3{animation-delay:.44s}.w4{animation-delay:.56s}.w5{animation-delay:.68s}.w6{animation-delay:.8s}.w7{animation-delay:.92s}.w8{animation-delay:1.04s}.w9{animation-delay:1.16s}
-    .flow { stroke: var(--muted); stroke-width: 1; opacity: .22; stroke-dasharray: 3 9; }
-    .pop { opacity: 0; animation: pop .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes pop { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-    .p0{animation-delay:.1s}.p1{animation-delay:.9s}.p2{animation-delay:1.0s}.p3{animation-delay:1.1s}.p4{animation-delay:1.2s}.p5{animation-delay:1.3s}.p6{animation-delay:1.4s}.p7{animation-delay:1.5s}.p8{animation-delay:1.6s}.p9{animation-delay:1.7s}.p10{animation-delay:1.9s}.p11{animation-delay:2.0s}.p12{animation-delay:2.1s}.p13{animation-delay:2.2s}
-    .core { opacity: 1; }
+    .reveal { opacity: 0; transform: translateY(12px); animation: stageIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 2.58s forwards; }
+    @keyframes stageIn { to { opacity: 1; transform: translateY(0); } }
+    .wire { stroke: var(--rule); stroke-width: 1; }
+    .pop { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .wire,.flow,.pop,.core { animation: none; }
-      .wire{stroke-dashoffset:0} .pop{opacity:1} .flow{opacity:.1}
+      .reveal { animation: none; opacity: 1; transform: none; }
     }
     :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; --ghost: #000000; }
   </style>
@@ -47,6 +42,7 @@
     </mask>
   </defs>
 
+  <g class="reveal">
   <line x1="48" y1="40" x2="952" y2="40" stroke="var(--rule)"/>
   <text fill="var(--muted)" class="mono" x="48" y="28" font-size="11" letter-spacing="3.5">SYSTEM MAP: EVERYTHING FROM ONE PIPELINE</text>
   <text fill="var(--muted)" class="mono" x="952" y="28" font-size="11" letter-spacing="3.5" text-anchor="end">FIG. 01</text>
@@ -110,4 +106,5 @@
 
   <line x1="48" y1="650" x2="952" y2="650" stroke="var(--rule)"/>
   <text fill="var(--dim)" class="mono" x="952" y="672" font-size="10" letter-spacing="2" text-anchor="end">DASHED LINES: DATA IN MOTION</text>
+  </g>
 </svg>

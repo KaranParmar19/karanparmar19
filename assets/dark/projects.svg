@@ -9,7 +9,7 @@
     .copy { fill:var(--ink); font-size:12px; }
     .meta { fill:var(--ink); font-size:11px; letter-spacing:.4px; }
     @keyframes reveal { from { opacity:0; } to { opacity:1; } }
-    .r1{animation-delay:.05s}.r2{animation-delay:.15s}.r3{animation-delay:.25s}
+    .r1{animation-delay:2.70s}.r2{animation-delay:2.78s}.r3{animation-delay:2.86s}
     @media (prefers-reduced-motion:reduce) { .row { animation:none; opacity:1; } }
   </style>
 

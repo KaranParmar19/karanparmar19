@@ -3,13 +3,14 @@
     :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --dim: #AAAAAA; --accent: #555555; }
     @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --dim: #666666; --accent: #AAAAAA; } }
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-    .rise { opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes rise { from { opacity:0;transform:translateY(8px); } to { opacity:1;transform:translateY(0); } }
-    .a1{animation-delay:.15s} .a2{animation-delay:.35s} .a3{animation-delay:.55s}
-    @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(10px); animation: rise 0.55s cubic-bezier(.16,1,.3,1) 3.00s forwards; }
+    .rise { opacity: 1; }
+    @keyframes rise { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
     :root { --bone:#FFFFFF; --muted:#FFFFFF; --dim:#FFFFFF; --rule:#FFFFFF; --accent:#FFFFFF; --node-bg:#000000; --core-bg:#000000; --ghost:#FFFFFF; }
   </style>
 
+  <g class="reveal">
   <line x1="128" y1="10" x2="128" y2="306" stroke="var(--rule)" stroke-width="1" opacity=".4"/>
 
   <g class="rise a1">
@@ -31,5 +32,6 @@
     <text class="mono" x="144" y="234" font-size="15" fill="var(--bone)">AWS Cloud Practitioner Essentials Certification</text>
     <text class="mono" x="144" y="260" font-size="14" fill="var(--muted)">IBM Certification: Fundamentals of AI Agents using RAG and LangChain</text>
     <text class="mono" x="144" y="282" font-size="14" fill="var(--muted)">LeetCode: 450+ problems solved · 122-day active streak · max streak 200 days</text>
+  </g>
   </g>
 </svg>

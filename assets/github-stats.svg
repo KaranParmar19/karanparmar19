@@ -4,11 +4,14 @@
     .mono { font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace; fill:var(--ink); }
     .panel,.rule,.bar { fill:none; stroke:var(--ink); stroke-width:1; }
     .fill { fill:var(--ink); }
-    .grow { transform:scaleX(0); transform-origin:left; animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards; }
-    .g2{animation-delay:.1s}.g3{animation-delay:.2s}.g4{animation-delay:.3s}
+    .reveal { opacity: 0; transform: translateY(12px); animation: stageIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 2.88s forwards; }
+    @keyframes stageIn { to { opacity: 1; transform: translateY(0); } }
+    .grow { transform:scaleX(0); transform-origin:left; animation:grow .7s cubic-bezier(.22,1,.36,1) 2.95s forwards; }
+    .g2{animation-delay:3.01s}.g3{animation-delay:3.07s}.g4{animation-delay:3.13s}
     @keyframes grow { to { transform:scaleX(1); } }
-    @media (prefers-reduced-motion:reduce) { .grow { animation:none; transform:scaleX(1); } }
+    @media (prefers-reduced-motion:reduce) { .reveal,.grow { animation:none; } .reveal{opacity:1;transform:none} .grow{transform:scaleX(1)} }
   </style>
+  <g class="reveal">
   <rect class="panel" x="24" y="20" width="456" height="270" rx="2"/>
   <rect class="panel" x="520" y="20" width="456" height="270" rx="2"/>
 
@@ -28,5 +31,6 @@
     <text x="548" y="192" font-size="10">PYTHON</text><rect class="bar" x="660" y="181" width="220" height="12"/><rect class="fill grow g3" x="660" y="181" width="26" height="12"/><text x="948" y="192" font-size="10" text-anchor="end">1 repo</text>
     <text x="548" y="232" font-size="10">HCL</text><rect class="bar" x="660" y="221" width="220" height="12"/><rect class="fill grow g4" x="660" y="221" width="26" height="12"/><text x="948" y="232" font-size="10" text-anchor="end">1 repo</text>
     <text x="548" y="264" font-size="9.5" opacity="0.72">Counts from non-fork public GitHub repos (+ C++ on LeetCode)</text>
+  </g>
   </g>
 </svg>
