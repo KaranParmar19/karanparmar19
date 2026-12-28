@@ -1,11 +1,11 @@
-<svg viewBox="0 0 1000 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub statistics and repository languages">
+<svg viewBox="0 0 1000 310" width="1000" height="310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified GitHub statistics and original repository languages">
   <style>
     :root { --ink:#000000; }
     .mono { font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace; fill:var(--ink); }
     .panel,.rule,.bar { fill:none; stroke:var(--ink); stroke-width:1; }
     .fill { fill:var(--ink); }
     .grow { transform:scaleX(0); transform-origin:left; animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards; }
-    .g2{animation-delay:.1s}.g3{animation-delay:.2s}.g4{animation-delay:.3s}.g5{animation-delay:.4s}
+    .g2{animation-delay:.1s}.g3{animation-delay:.2s}.g4{animation-delay:.3s}
     @keyframes grow { to { transform:scaleX(1); } }
     @media (prefers-reduced-motion:reduce) { .grow { animation:none; transform:scaleX(1); } }
   </style>
@@ -13,20 +13,20 @@
   <rect class="panel" x="520" y="20" width="456" height="270" rx="2"/>
 
   <g class="mono">
-    <text x="52" y="58" font-size="15" font-weight="700" letter-spacing="2">GITHUB STATS</text>
+    <text x="52" y="58" font-size="15" font-weight="700" letter-spacing="2">VERIFIED STATS</text>
     <line class="rule" x1="52" y1="72" x2="452" y2="72"/>
-    <text x="52" y="110" font-size="11" letter-spacing="1">TOTAL STARS</text><text x="436" y="110" font-size="13" text-anchor="end">12</text>
-    <text x="52" y="146" font-size="11" letter-spacing="1">2026 COMMITS</text><text x="436" y="146" font-size="13" text-anchor="end">520+</text>
-    <text x="52" y="182" font-size="11" letter-spacing="1">TOTAL PULL REQUESTS</text><text x="436" y="182" font-size="13" text-anchor="end">18</text>
-    <text x="52" y="218" font-size="11" letter-spacing="1">TOTAL ISSUES</text><text x="436" y="218" font-size="13" text-anchor="end">4</text>
-    <text x="52" y="254" font-size="11" letter-spacing="1">CONTRIBUTED TO</text><text x="436" y="254" font-size="13" text-anchor="end">28</text>
+    <text x="52" y="110" font-size="11" letter-spacing="1">LAST-YEAR CONTRIBUTIONS</text><text x="452" y="110" font-size="13" text-anchor="end">1,098</text>
+    <text x="52" y="146" font-size="11" letter-spacing="1">PUBLIC REPOSITORIES</text><text x="452" y="146" font-size="13" text-anchor="end">16</text>
+    <text x="52" y="182" font-size="11" letter-spacing="1">ORIGINAL REPOS</text><text x="452" y="182" font-size="13" text-anchor="end">15</text>
+    <text x="52" y="218" font-size="11" letter-spacing="1">TOTAL STARS</text><text x="452" y="218" font-size="13" text-anchor="end">12</text>
+    <text x="52" y="254" font-size="11" letter-spacing="1">LEETCODE SOLVED</text><text x="452" y="254" font-size="13" text-anchor="end">450+</text>
 
-    <text x="548" y="58" font-size="15" font-weight="700" letter-spacing="2">LANGUAGES BY REPOSITORY</text>
+    <text x="548" y="58" font-size="15" font-weight="700" letter-spacing="2">REPOS BY PRIMARY LANGUAGE</text>
     <line class="rule" x1="548" y1="72" x2="948" y2="72"/>
-    <text x="548" y="105" font-size="10">JAVASCRIPT</text><rect class="bar" x="660" y="94" width="270" height="12"/><rect class="fill grow" x="660" y="94" width="180" height="12"/>
-    <text x="548" y="141" font-size="10">TYPESCRIPT</text><rect class="bar" x="660" y="130" width="270" height="12"/><rect class="fill grow g2" x="660" y="130" width="85" height="12"/>
-    <text x="548" y="177" font-size="10">PYTHON</text><rect class="bar" x="660" y="166" width="270" height="12"/><rect class="fill grow g3" x="660" y="166" width="65" height="12"/>
-    <text x="548" y="213" font-size="10">C / C++</text><rect class="bar" x="660" y="202" width="270" height="12"/><rect class="fill grow g4" x="660" y="202" width="35" height="12"/>
-    <text x="548" y="249" font-size="10">HTML / CSS</text><rect class="bar" x="660" y="238" width="270" height="12"/><rect class="fill grow g5" x="660" y="238" width="20" height="12"/>
+    <text x="548" y="112" font-size="10">JAVASCRIPT</text><rect class="bar" x="660" y="101" width="220" height="12"/><rect class="fill grow" x="660" y="101" width="220" height="12"/><text x="948" y="112" font-size="10" text-anchor="end">9 repos</text>
+    <text x="548" y="152" font-size="10">TYPESCRIPT</text><rect class="bar" x="660" y="141" width="220" height="12"/><rect class="fill grow g2" x="660" y="141" width="74" height="12"/><text x="948" y="152" font-size="10" text-anchor="end">3 repos</text>
+    <text x="548" y="192" font-size="10">PYTHON</text><rect class="bar" x="660" y="181" width="220" height="12"/><rect class="fill grow g3" x="660" y="181" width="26" height="12"/><text x="948" y="192" font-size="10" text-anchor="end">1 repo</text>
+    <text x="548" y="232" font-size="10">HCL</text><rect class="bar" x="660" y="221" width="220" height="12"/><rect class="fill grow g4" x="660" y="221" width="26" height="12"/><text x="948" y="232" font-size="10" text-anchor="end">1 repo</text>
+    <text x="548" y="264" font-size="9.5" opacity="0.72">Counts from non-fork public GitHub repos (+ C++ on LeetCode)</text>
   </g>
 </svg>

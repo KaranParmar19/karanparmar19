@@ -1,49 +1,134 @@
-<svg viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karan Parmar: AI Full Stack Developer">
+<svg viewBox="0 0 1000 420" width="1000" height="420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karan Parmar: Backend and AI Full-Stack Developer">
   <style>
-    :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --dim: #AAAAAA; --accent: #555555; }
-    @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --dim: #666666; --accent: #AAAAAA; } }
-    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-    .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.4s cubic-bezier(.6,0,.2,1) forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    .rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes rise { from { opacity:0;transform:translateY(12px); } to { opacity:1;transform:translateY(0); } }
-    .fade { opacity: 0; animation: fade .7s ease forwards; }
-    @keyframes fade { to { opacity: 1; } }
-    .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s} .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
-    @media (prefers-reduced-motion: reduce) {
-      .draw,.rise,.fade { animation: none; }
-      .draw{stroke-dashoffset:0} .rise,.fade{opacity:1}
+    :root {
+      --ink: #000000;
+      --muted: #333333;
+      --rule: #000000;
+      --grid: rgba(0, 0, 0, 0.14);
+      --area: rgba(0, 0, 0, 0.10);
     }
-    :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; --ghost: #000000; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+
+    /* Stage 1 (0.0s to 2.75s): Left-to-right contribution graph sweep, then fades out cleanly */
+    .stage-graph {
+      opacity: 1;
+      animation: graphExit 0.55s cubic-bezier(0.4, 0, 0.2, 1) 2.25s forwards;
+    }
+    @keyframes graphExit {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .graph-line {
+      stroke-dasharray: 1500;
+      stroke-dashoffset: 1500;
+      animation: sweepLine 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+    @keyframes sweepLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .graph-area-reveal {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: sweepArea 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+    @keyframes sweepArea {
+      to { transform: scaleX(1); }
+    }
+
+    .progress-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: sweepArea 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    /* Stage 2 (2.65s onward): Real profile pops up smoothly once the graph completes */
+    .stage-profile {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: profilePop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.65s forwards;
+    }
+    @keyframes profilePop {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-rule {
+      stroke-dasharray: 920;
+      stroke-dashoffset: 920;
+      animation: drawRule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
+    }
+    @keyframes drawRule {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage-graph { animation: none; opacity: 0; }
+      .graph-line, .graph-area-reveal, .progress-bar { animation: none; }
+      .stage-profile { animation: none; opacity: 1; transform: none; }
+      .profile-rule { animation: none; stroke-dashoffset: 0; }
+    }
   </style>
 
-  <line class="draw a1" x1="48" y1="58" x2="952" y2="58" stroke="var(--rule)" stroke-width="1"/>
-  <g class="fade a1">
-    <text class="mono" fill="var(--muted)" x="48" y="44" font-size="11" letter-spacing="3.5">PORTFOLIO · INDEX Nº 001</text>
-    <text class="mono" fill="var(--muted)" x="952" y="44" font-size="11" letter-spacing="3.5" text-anchor="end">PUNE, INDIA</text>
+  <defs>
+    <clipPath id="sweep-clip-l">
+      <rect class="graph-area-reveal" x="48" y="84" width="904" height="252"/>
+    </clipPath>
+  </defs>
+
+  <!-- STAGE 1: Left-to-right animated telemetry graph -->
+  <g class="stage-graph">
+    <text class="mono" x="48" y="54" font-size="11" letter-spacing="3" fill="var(--muted)">CONTRIBUTION GRAPH</text>
+    <text class="mono" x="952" y="54" font-size="11" letter-spacing="2.5" fill="var(--muted)" text-anchor="end">1,098 CONTRIBUTIONS (LAST 12 MONTHS)</text>
+    <line x1="48" y1="68" x2="952" y2="68" stroke="var(--grid)" stroke-width="1"/>
+
+    <!-- Grid lines -->
+    <line x1="48" y1="128" x2="952" y2="128" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
+    <line x1="48" y1="192" x2="952" y2="192" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
+    <line x1="48" y1="256" x2="952" y2="256" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
+    <line x1="48" y1="320" x2="952" y2="320" stroke="var(--rule)" stroke-width="1" opacity="0.35"/>
+
+    <!-- Shaded area swept left-to-right -->
+    <path clip-path="url(#sweep-clip-l)" fill="var(--area)"
+      d="M48,318 L112,306 L176,312 L240,286 L304,296 L368,252 L432,272 L496,214 L560,240 L624,188 L688,204 L752,152 L816,174 L880,104 L952,138 L952,320 L48,320 Z"/>
+
+    <!-- Crisp curve drawing left-to-right -->
+    <path class="graph-line" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"
+      d="M48,318 L112,306 L176,312 L240,286 L304,296 L368,252 L432,272 L496,214 L560,240 L624,188 L688,204 L752,152 L816,174 L880,104 L952,138"/>
+
+    <!-- Month labels -->
+    <g class="mono" font-size="10" fill="var(--muted)" letter-spacing="1.5">
+      <text x="48"  y="344">JAN</text>
+      <text x="200" y="344">MAR</text>
+      <text x="352" y="344">MAY</text>
+      <text x="504" y="344">JUL</text>
+      <text x="656" y="344">SEP</text>
+      <text x="808" y="344">NOV</text>
+      <text x="952" y="344" text-anchor="end">DEC</text>
+    </g>
+
+    <!-- Bottom sweep progress hairline -->
+    <rect x="48" y="366" width="904" height="2" fill="var(--grid)"/>
+    <rect class="progress-bar" x="48" y="366" width="904" height="2" fill="var(--ink)"/>
   </g>
 
-  <g class="rise a2">
-    <text fill="var(--bone)" class="mono" x="46" y="176" font-size="72" letter-spacing="-2">Karan Parmar</text>
-  </g>
-  <g class="fade a3">
-    <text fill="var(--muted)" class="mono" x="48" y="214" font-size="19">AI Full Stack Developer.</text>
-  </g>
+  <!-- STAGE 2: Real profile pops up once the graph completes -->
+  <g class="stage-profile">
+    <line class="profile-rule" x1="48" y1="58" x2="952" y2="58" stroke="var(--rule)" stroke-width="1"/>
+    <text class="mono" fill="var(--muted)" x="48" y="44" font-size="11" letter-spacing="3">PUNE, INDIA</text>
+    <text class="mono" fill="var(--muted)" x="952" y="44" font-size="11" letter-spacing="3" text-anchor="end">LPU · B.TECH CSE · 2023 / 2027</text>
 
-  <g class="fade a4">
-    <text fill="var(--dim)" class="mono" x="48" y="274" font-size="12.5" letter-spacing="1">focus  ▸</text>
-    <text fill="var(--accent)" class="mono" x="128" y="274" font-size="12.5" letter-spacing="1">AI engineering · RAG &amp; LangGraph · distributed backends</text>
-  </g>
-  <g class="fade a5">
-    <text fill="var(--dim)" class="mono" x="48" y="300" font-size="12.5" letter-spacing="1">open to internships · freelance · collaboration</text>
-  </g>
+    <text class="mono" fill="var(--ink)" x="46" y="168" font-size="68" font-weight="600" letter-spacing="-2">Karan Parmar</text>
+    <text class="mono" fill="var(--muted)" x="48" y="210" font-size="19">Backend &amp; AI Full-Stack Developer</text>
 
-  <line class="draw a5" x1="48" y1="342" x2="952" y2="342" stroke="var(--rule)" stroke-width="1"/>
-  <g class="fade a6">
-    <text fill="var(--muted)" class="mono" x="48" y="374" font-size="11.5" letter-spacing="3">AI FULL-STACK</text>
-    <text fill="var(--accent)" class="mono" x="242" y="374" font-size="11.5">·</text>
-    <text fill="var(--muted)" class="mono" x="268" y="374" font-size="11.5" letter-spacing="3">DISTRIBUTED SYSTEMS</text>
-    <text fill="var(--accent)" class="mono" x="530" y="374" font-size="11.5">·</text>
-    <text fill="var(--muted)" class="mono" x="952" y="374" font-size="11.5" letter-spacing="3" text-anchor="end">LPU · 2023 / 2027</text>
+    <text class="mono" fill="var(--ink)" x="48" y="264" font-size="13.5">Building async Python pipelines, Node.js telemetry tools, and real-time web apps.</text>
+    <text class="mono" fill="var(--muted)" x="48" y="292" font-size="13">DevLens AI · Lantern APM · Voxa · 450+ LeetCode (122-day active streak)</text>
+
+    <line class="profile-rule" x1="48" y1="344" x2="952" y2="344" stroke="var(--rule)" stroke-width="1"/>
+    <text class="mono" fill="var(--muted)" x="48" y="376" font-size="11" letter-spacing="2.2">PYTHON · TYPESCRIPT · FASTAPI · NEXT.JS · REDIS · POSTGRESQL</text>
+    <text class="mono" fill="var(--ink)" x="952" y="376" font-size="11" letter-spacing="2.5" text-anchor="end">OPEN TO INTERNSHIPS</text>
   </g>
 </svg>
