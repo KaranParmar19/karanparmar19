@@ -1,44 +1,48 @@
-<svg viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projects by Karan Parmar">
+<svg viewBox="0 0 1000 444" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Featured projects by Karan Parmar: DevLens AI, Lantern, and Voxa">
   <style>
-    :root { --ink:#000000; --paper:#FFFFFF; }
-    @media (prefers-color-scheme:dark) { :root { --ink:#FFFFFF; --paper:#000000; --ghost:#FFFFFF; } }
+    :root { --ink:#FFFFFF; --paper:#000000; }
     .mono { font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace; }
     .row { opacity:0; animation:reveal .55s cubic-bezier(.2,.7,.2,1) forwards; }
     .rule { stroke:var(--ink); stroke-width:1; }
     .title { fill:var(--ink); font-size:17px; font-weight:700; letter-spacing:.8px; }
+    .date { fill:var(--ink); font-size:11px; letter-spacing:1.5px; }
     .copy { fill:var(--ink); font-size:12px; }
     .meta { fill:var(--ink); font-size:11px; letter-spacing:.4px; }
     @keyframes reveal { from { opacity:0; } to { opacity:1; } }
     .r1{animation-delay:.05s}.r2{animation-delay:.15s}.r3{animation-delay:.25s}
     @media (prefers-reduced-motion:reduce) { .row { animation:none; opacity:1; } }
-    :root { --ink:#FFFFFF; --paper:#000000; }
   </style>
 
   <g class="mono">
-    <g class="row r1" transform="translate(0 20)">
-      <text class="title" x="48" y="24">01 / DEVLENS AI — Intelligent Codebase Explorer</text>
-      <text class="copy" x="48" y="49">Async 5-stage repo ingestion pipeline using Celery and Redis; processes 100MB/500+ file GitHub repos in under 3 minutes</text>
-      <text class="copy" x="48" y="65">with distributed task queuing, retry logic, and rate-limit handling across parallel workers, backed by PostgreSQL.</text>
-      <text class="copy" x="48" y="81">AST-aware semantic chunker for Python, JS, TS extracting 85% of code symbols; LangChain agents over knowledge graph</text>
-      <text class="copy" x="48" y="97">grounding LLM responses in parsed code data; hallucination-free NL queries streamed via WebSockets to TypeScript dashboard.</text>
-      <text class="meta" x="48" y="116">FASTAPI · TREE-SITTER · LANGCHAIN · RAG · CELERY · REDIS · POSTGRESQL · TYPESCRIPT</text>
+    <g class="row r1" transform="translate(0 16)">
+      <text class="title" x="48" y="24">01 / DEVLENS AI — Codebase Explorer</text>
+      <text class="date" x="952" y="24" text-anchor="end">NOV '26</text>
+      <text class="copy" x="48" y="48">Processed 100MB GitHub repositories with 500+ files in under 3 minutes via a 5-stage async ingestion pipeline</text>
+      <text class="copy" x="48" y="64">built with FastAPI, Celery, Redis, and PostgreSQL using parallel workers, retry logic, and rate-limit handling.</text>
+      <text class="copy" x="48" y="80">Preserved function, class, and module boundaries for RAG with an AST-aware semantic chunker (Python, JS, TS).</text>
+      <text class="copy" x="48" y="96">Grounded natural-language queries in parsed symbols with LangChain agents over a code graph, streamed via WebSockets.</text>
+      <text class="meta" x="48" y="116">FASTAPI · REDIS · CELERY · POSTGRESQL · TYPESCRIPT · LANGCHAIN · RAG · WEBSOCKETS</text>
       <line class="rule" x1="48" y1="130" x2="952" y2="130"/>
     </g>
     <g class="row r2" transform="translate(0 160)">
-      <text class="title" x="48" y="24">02 / LANTERN — Open Source APM Platform</text>
-      <text class="copy" x="48" y="49">Real-time APM for Node.js with sub-10ms collector response time; monitors latency, error rate, throughput, and system health.</text>
-      <text class="copy" x="48" y="65">Zero-overhead SDK batches metrics asynchronously every 2s via BullMQ-backed Redis queue, decoupled from request cycle.</text>
-      <text class="copy" x="48" y="81">Live WebSocket dashboard with real-time RPM charts, p95 latency endpoint rankings, and a detailed error feed.</text>
-      <text class="meta" x="48" y="100">NODE.JS · INFLUXDB · SOCKET.IO · BULLMQ · REDIS · WEBSOCKETS · APM</text>
-      <line class="rule" x1="48" y1="114" x2="952" y2="114"/>
+      <text class="title" x="48" y="24">02 / LANTERN — Open Source Node.js APM Platform</text>
+      <text class="date" x="952" y="24" text-anchor="end">MAR '26</text>
+      <text class="copy" x="48" y="48">Kept telemetry collector response times under 10ms while tracking latency, throughput (RPM), error rates,</text>
+      <text class="copy" x="48" y="64">and system health on an open-source Node.js APM platform backed by InfluxDB.</text>
+      <text class="copy" x="48" y="80">Decoupled metric collection via a low-overhead Node.js SDK batching telemetry every 2s through BullMQ and Redis.</text>
+      <text class="copy" x="48" y="96">Surfaced live endpoint bottlenecks on a real-time WebSocket dashboard with RPM charts, p95 rankings, and error feed.</text>
+      <text class="meta" x="48" y="116">NODE.JS · REDIS · BULLMQ · INFLUXDB · WEBSOCKETS · SOCKET.IO · APM</text>
+      <line class="rule" x1="48" y1="130" x2="952" y2="130"/>
     </g>
-    <g class="row r3" transform="translate(0 290)">
+    <g class="row r3" transform="translate(0 304)">
       <text class="title" x="48" y="24">03 / VOXA — Real-Time Collaborative Workspace</text>
-      <text class="copy" x="48" y="49">Real-time collaborative workspace platform with infinite whiteboard (Fabric.js) and integrated P2P voice via WebRTC.</text>
-      <text class="copy" x="48" y="65">Decoupled heavy canvas state from React component state, eliminating unnecessary re-renders during high-frequency drawing.</text>
-      <text class="copy" x="48" y="81">Secure REST API and WebRTC signaling server with Express/Node.js; Google OAuth + JWT auth for MongoDB workspaces.</text>
-      <text class="meta" x="48" y="100">MERN · WEBRTC · FABRIC.JS · SOCKET.IO · JWT · GOOGLE OAUTH · MONGODB</text>
-      <line class="rule" x1="48" y1="114" x2="952" y2="114"/>
+      <text class="date" x="952" y="24" text-anchor="end">JAN '26</text>
+      <text class="copy" x="48" y="48">Built a full-stack collaborative workspace supporting multi-user drawing and peer-to-peer voice calls</text>
+      <text class="copy" x="48" y="64">by combining an infinite Fabric.js whiteboard with WebRTC audio channels on the MERN stack.</text>
+      <text class="copy" x="48" y="80">Eliminated unnecessary React re-renders during high-frequency drawing by decoupling heavy Fabric.js canvas state.</text>
+      <text class="copy" x="48" y="96">Secured persistent workspaces and live voice via Express/Node.js REST API, WebRTC signaling, Google OAuth, JWT &amp; MongoDB.</text>
+      <text class="meta" x="48" y="116">MERN · WEBRTC · FABRIC.JS · SOCKET.IO · GOOGLE OAUTH · JWT · MONGODB</text>
+      <line class="rule" x1="48" y1="130" x2="952" y2="130"/>
     </g>
   </g>
 </svg>

@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1000 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="whoami — bio, focus, status, clubs">
+<svg viewBox="0 0 1000 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="whoami — bio, focus, status, community">
   <style>
     :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --dim: #AAAAAA; --accent: #555555; }
     @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --dim: #666666; --accent: #AAAAAA; } }
@@ -7,22 +7,21 @@
     @keyframes rise { from { opacity:0;transform:translateY(8px); } to { opacity:1;transform:translateY(0); } }
     .a1{animation-delay:.1s} .a2{animation-delay:.2s} .a3{animation-delay:.35s} .a4{animation-delay:.5s} .a5{animation-delay:.65s} .a6{animation-delay:.8s}
     @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
-      :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; }
-  :root { --bone:#FFFFFF; --muted:#FFFFFF; --dim:#FFFFFF; --rule:#FFFFFF; --accent:#FFFFFF; --node-bg:#000000; --core-bg:#000000; --ghost:#FFFFFF; --ink:#FFFFFF; --paper:#000000; --ghost:#FFFFFF; }
-</style>
+    :root { --bone:#FFFFFF; --muted:#FFFFFF; --dim:#FFFFFF; --rule:#FFFFFF; --accent:#FFFFFF; --node-bg:#000000; --core-bg:#000000; --ghost:#FFFFFF; }
+  </style>
 
-  <text class="mono rise a1" x="48" y="32" font-size="16" fill="var(--bone)">CS student at Lovely Professional University.</text>
-  <text class="mono rise a2" x="48" y="60" font-size="16" fill="var(--bone)">building across the AI full stack — Python · FastAPI · React · TypeScript · PyTorch · PostgreSQL.</text>
-  <text class="mono rise a3" x="48" y="88" font-size="15" fill="var(--muted)">drawn to projects where AI meets architecture. deterministic code intelligence and seamless UX.</text>
+  <text class="mono rise a1" x="48" y="32" font-size="16" fill="var(--bone)">B.Tech CSE student at Lovely Professional University (2023–2027 · CGPA 7.81).</text>
+  <text class="mono rise a2" x="48" y="60" font-size="15.5" fill="var(--bone)">building across the AI full stack — Python · FastAPI · TypeScript · Next.js · LangChain · Redis · PostgreSQL.</text>
+  <text class="mono rise a3" x="48" y="88" font-size="15" fill="var(--muted)">drawn to projects where AI meets systems engineering: AST-grounded RAG, low-latency telemetry, and real-time UX.</text>
 
   <line class="rise a4" x1="48" y1="116" x2="952" y2="116" stroke="var(--rule)" stroke-width="1" opacity=".5"/>
 
   <text class="mono rise a4" x="48"  y="148" font-size="11" fill="var(--muted)" letter-spacing="2.5">FOCUS</text>
-  <text class="mono rise a4" x="154" y="148" font-size="15" fill="var(--bone)">AI Full-Stack Systems · LLM &amp; RAG Architectures · Agentic Workflows · Distributed Backends</text>
+  <text class="mono rise a4" x="154" y="148" font-size="15" fill="var(--bone)">AI Engineering (RAG, LangGraph) · Distributed Backends · Real-Time Systems</text>
 
   <text class="mono rise a5" x="48"  y="182" font-size="11" fill="var(--muted)" letter-spacing="2.5">STATUS</text>
   <text class="mono rise a5" x="154" y="182" font-size="15" fill="var(--accent)">open to internships · freelance · collaboration</text>
 
-  <text class="mono rise a6" x="48"  y="216" font-size="11" fill="var(--muted)" letter-spacing="2.5">COMMUNITY</text>
-  <text class="mono rise a6" x="154" y="216" font-size="15" fill="var(--bone)">Developer &amp; Open Source Communities</text>
+  <text class="mono rise a6" x="48"  y="216" font-size="11" fill="var(--muted)" letter-spacing="2.5">PRACTICE</text>
+  <text class="mono rise a6" x="154" y="216" font-size="15" fill="var(--bone)">450+ LeetCode solved · 122-day active streak (max 200 days) · Open Source</text>
 </svg>

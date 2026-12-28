@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1000 238" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stack — languages, mobile, web, data, ai, terminal, tooling">
+<svg viewBox="0 0 1000 238" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack — languages, frameworks, backend, databases, cloud, AI engineering, core CS">
   <style>
     :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --accent: #555555; }
     @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --accent: #AAAAAA; } }
@@ -7,30 +7,29 @@
     @keyframes rise { from { opacity:0;transform:translateY(6px); } to { opacity:1;transform:translateY(0); } }
     .a1{animation-delay:.1s} .a2{animation-delay:.2s} .a3{animation-delay:.3s} .a4{animation-delay:.4s} .a5{animation-delay:.5s} .a6{animation-delay:.6s} .a7{animation-delay:.7s}
     @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
-      :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; }
-  :root { --bone:#FFFFFF; --muted:#FFFFFF; --dim:#FFFFFF; --rule:#FFFFFF; --accent:#FFFFFF; --node-bg:#000000; --core-bg:#000000; --ghost:#FFFFFF; --ink:#FFFFFF; --paper:#000000; --ghost:#FFFFFF; }
-</style>
+    :root { --bone:#FFFFFF; --muted:#FFFFFF; --dim:#FFFFFF; --rule:#FFFFFF; --accent:#FFFFFF; --node-bg:#000000; --core-bg:#000000; --ghost:#FFFFFF; }
+  </style>
 
-  <line x1="138" y1="8" x2="138" y2="230" stroke="var(--rule)" stroke-width="1" opacity=".4"/>
+  <line x1="146" y1="8" x2="146" y2="230" stroke="var(--rule)" stroke-width="1" opacity=".4"/>
 
   <text class="mono rise a1" x="48" y="32"  font-size="12" fill="var(--muted)" letter-spacing="2">LANGUAGES</text>
-  <text class="mono rise a1" x="154" y="32"  font-size="15" fill="var(--bone)">C/C++ · JavaScript · TypeScript · Python</text>
+  <text class="mono rise a1" x="162" y="32"  font-size="15" fill="var(--bone)">C/C++ · Python · TypeScript · JavaScript · SQL</text>
 
   <text class="mono rise a2" x="48" y="64"  font-size="12" fill="var(--muted)" letter-spacing="2">FRAMEWORKS</text>
-  <text class="mono rise a2" x="154" y="64"  font-size="15" fill="var(--bone)">React.js · Next.js · FastAPI · Express.js · LangChain · Tailwind CSS</text>
+  <text class="mono rise a2" x="162" y="64"  font-size="15" fill="var(--bone)">React.js · Next.js · FastAPI · Express.js · LangChain · Tailwind CSS</text>
 
   <text class="mono rise a3" x="48" y="96"  font-size="12" fill="var(--muted)" letter-spacing="2">BACKEND</text>
-  <text class="mono rise a3" x="154" y="96"  font-size="15" fill="var(--bone)">Celery · Redis · BullMQ · Socket.IO · WebSockets · WebRTC</text>
+  <text class="mono rise a3" x="162" y="96"  font-size="15" fill="var(--bone)">Celery · Redis · BullMQ · Socket.IO · WebSockets · WebRTC</text>
 
   <text class="mono rise a4" x="48" y="128" font-size="12" fill="var(--muted)" letter-spacing="2">DATABASES</text>
-  <text class="mono rise a4" x="154" y="128" font-size="15" fill="var(--bone)">PostgreSQL · pgvector · MongoDB · Redis · MySQL</text>
+  <text class="mono rise a4" x="162" y="128" font-size="15" fill="var(--bone)">PostgreSQL · MongoDB · MySQL · InfluxDB · Redis</text>
 
   <text class="mono rise a5" x="48" y="160" font-size="12" fill="var(--muted)" letter-spacing="2">CLOUD</text>
-  <text class="mono rise a5" x="154" y="160" font-size="15" fill="var(--bone)">AWS · Docker · CI/CD · GitHub Actions</text>
+  <text class="mono rise a5" x="162" y="160" font-size="15" fill="var(--bone)">AWS · CI/CD · Docker · Git · GitHub Actions</text>
 
-  <text class="mono rise a6" x="48" y="192" font-size="12" fill="var(--muted)" letter-spacing="2">AI / ML</text>
-  <text class="mono rise a6" x="154" y="192" font-size="15" fill="var(--bone)">LangChain · RAG Pipelines · LLM Agents · Tree-sitter AST · IBM Cert</text>
+  <text class="mono rise a6" x="48" y="192" font-size="12" fill="var(--muted)" letter-spacing="2">AI ENG</text>
+  <text class="mono rise a6" x="162" y="192" font-size="15" fill="var(--bone)">LangChain · RAG · LangGraph · OpenAI API · AST Code Graph</text>
 
-  <text class="mono rise a7" x="48" y="224" font-size="12" fill="var(--muted)" letter-spacing="2">TOOLING</text>
-  <text class="mono rise a7" x="154" y="224" font-size="15" fill="var(--bone)">Git · Docker · Postman · GitHub Actions</text>
+  <text class="mono rise a7" x="48" y="224" font-size="12" fill="var(--muted)" letter-spacing="2">CORE CS</text>
+  <text class="mono rise a7" x="162" y="224" font-size="15" fill="var(--bone)">Data Structures &amp; Algorithms · OOP · DBMS · Computer Networks · OS</text>
 </svg>

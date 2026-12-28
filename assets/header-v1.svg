@@ -10,20 +10,17 @@
     .fade { opacity: 0; animation: fade .7s ease forwards; }
     @keyframes fade { to { opacity: 1; } }
     .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s} .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
-    .rot { opacity:0; animation: rot 12s linear infinite; }
-    .r1{animation-delay:1.7s} .r2{animation-delay:4.7s} .r3{animation-delay:7.7s} .r4{animation-delay:10.7s}
-    @keyframes rot { 0%{opacity:0} 1.5%{opacity:1} 18%{opacity:1} 20%{opacity:0} 100%{opacity:0} }
     @media (prefers-reduced-motion: reduce) {
-      .draw,.rise,.fade,.rot { animation: none; }
-      .draw{stroke-dashoffset:0} .rise,.fade{opacity:1} .rot{opacity:0} .rot.r1{opacity:1}
+      .draw,.rise,.fade { animation: none; }
+      .draw{stroke-dashoffset:0} .rise,.fade{opacity:1}
     }
-      :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; --ghost: #000000; }
+    :root { --bone: #000000; --muted: #000000; --dim: #000000; --rule: #000000; --accent: #000000; --node-bg: #FFFFFF; --core-bg: #FFFFFF; --ghost: #000000; }
   </style>
 
   <line class="draw a1" x1="48" y1="58" x2="952" y2="58" stroke="var(--rule)" stroke-width="1"/>
   <g class="fade a1">
     <text class="mono" fill="var(--muted)" x="48" y="44" font-size="11" letter-spacing="3.5">PORTFOLIO — INDEX Nº 001</text>
-    <text class="mono" fill="var(--muted)" x="952" y="44" font-size="11" letter-spacing="3.5" text-anchor="end">INDIA</text>
+    <text class="mono" fill="var(--muted)" x="952" y="44" font-size="11" letter-spacing="3.5" text-anchor="end">PUNE, INDIA</text>
   </g>
 
   <g class="rise a2">
@@ -34,8 +31,8 @@
   </g>
 
   <g class="fade a4">
-  <text fill="var(--dim)" class="mono" x="48" y="274" font-size="12.5" letter-spacing="1">focus  ▸</text>
-  <text fill="var(--accent)" class="mono" x="128" y="274" font-size="12.5" letter-spacing="1">AI systems · full-stack architectures · agentic products</text>
+    <text fill="var(--dim)" class="mono" x="48" y="274" font-size="12.5" letter-spacing="1">focus  ▸</text>
+    <text fill="var(--accent)" class="mono" x="128" y="274" font-size="12.5" letter-spacing="1">AI engineering · RAG &amp; LangGraph · distributed backends</text>
   </g>
   <g class="fade a5">
     <text fill="var(--dim)" class="mono" x="48" y="300" font-size="12.5" letter-spacing="1">open to internships · freelance · collaboration</text>
@@ -44,9 +41,9 @@
   <line class="draw a5" x1="48" y1="342" x2="952" y2="342" stroke="var(--rule)" stroke-width="1"/>
   <g class="fade a6">
     <text fill="var(--muted)" class="mono" x="48" y="374" font-size="11.5" letter-spacing="3">AI FULL-STACK</text>
-    <text fill="var(--accent)" class="mono" x="252" y="374" font-size="11.5">·</text>
-    <text fill="var(--muted)" class="mono" x="282" y="374" font-size="11.5" letter-spacing="3">DISTRIBUTED SYSTEMS</text>
-    <text fill="var(--accent)" class="mono" x="550" y="374" font-size="11.5">·</text>
+    <text fill="var(--accent)" class="mono" x="242" y="374" font-size="11.5">·</text>
+    <text fill="var(--muted)" class="mono" x="268" y="374" font-size="11.5" letter-spacing="3">DISTRIBUTED SYSTEMS</text>
+    <text fill="var(--accent)" class="mono" x="530" y="374" font-size="11.5">·</text>
     <text fill="var(--muted)" class="mono" x="952" y="374" font-size="11.5" letter-spacing="3" text-anchor="end">LPU — 2023 / 2027</text>
   </g>
 </svg>
