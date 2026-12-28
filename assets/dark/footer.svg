@@ -15,7 +15,7 @@
   <line class="draw" x1="48" y1="24" x2="952" y2="24"/>
   <circle class="ring" cx="60" cy="64" r="5" stroke="var(--accent)" stroke-width="1" fill="none"/>
   <circle class="dot" cx="60" cy="64" r="4" fill="var(--accent)"/>
-  <text class="mono" x="82" y="62" font-size="12" letter-spacing="3" fill="var(--bone)">STATUS &#8212; BUILDING</text>
+  <text class="mono" x="82" y="62" font-size="12" letter-spacing="3" fill="var(--bone)">STATUS: BUILDING</text>
   <text class="mono" x="82" y="82" font-size="11" letter-spacing="2" fill="var(--muted)">probably in a terminal, probably past midnight</text>
   <text class="mono" x="952" y="66" font-size="14.5" text-anchor="end" fill="var(--muted)">github.com/KaranParmar19&#160;&#160;&#183;&#160;&#160;Pune, India&#160;&#160;&#183;&#160;&#160;&#169; 2026</text>
 </svg>

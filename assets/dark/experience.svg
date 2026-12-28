@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1000 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Education, Training &amp; Certifications — Lovely Professional University, SkillStone DSA, AWS &amp; IBM Certifications, LeetCode 450+">
+<svg viewBox="0 0 1000 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Education, Training &amp; Certifications: Lovely Professional University, SkillStone DSA, AWS &amp; IBM Certifications, LeetCode 450+">
   <style>
     :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --dim: #AAAAAA; --accent: #555555; }
     @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --dim: #666666; --accent: #AAAAAA; } }
@@ -29,7 +29,7 @@
   <g class="rise a3">
     <text class="mono" x="48" y="234" font-size="12" fill="var(--accent)" letter-spacing="1.5">CERTS</text>
     <text class="mono" x="144" y="234" font-size="15" fill="var(--bone)">AWS Cloud Practitioner Essentials Certification</text>
-    <text class="mono" x="144" y="260" font-size="14" fill="var(--muted)">IBM Certification — Fundamentals of AI Agents using RAG and LangChain</text>
+    <text class="mono" x="144" y="260" font-size="14" fill="var(--muted)">IBM Certification: Fundamentals of AI Agents using RAG and LangChain</text>
     <text class="mono" x="144" y="282" font-size="14" fill="var(--muted)">LeetCode: 450+ problems solved · 122-day active streak · max streak 200 days</text>
   </g>
 </svg>

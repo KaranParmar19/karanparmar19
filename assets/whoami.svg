@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1000 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="whoami — bio, focus, status, community">
+<svg viewBox="0 0 1000 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="whoami: bio, focus, status, community">
   <style>
     :root { --bone: #444444; --rule: #C0C0C0; --muted: #888888; --dim: #AAAAAA; --accent: #555555; }
     @media (prefers-color-scheme: dark) { :root { --bone: #DDDDDD; --rule: #444444; --muted: #777777; --dim: #666666; --accent: #AAAAAA; } }
@@ -11,7 +11,7 @@
   </style>
 
   <text class="mono rise a1" x="48" y="32" font-size="16" fill="var(--bone)">B.Tech CSE student at Lovely Professional University (2023–2027 · CGPA 7.81).</text>
-  <text class="mono rise a2" x="48" y="60" font-size="15.5" fill="var(--bone)">building across the AI full stack — Python · FastAPI · TypeScript · Next.js · LangChain · Redis · PostgreSQL.</text>
+  <text class="mono rise a2" x="48" y="60" font-size="15.5" fill="var(--bone)">building across the AI full stack: Python · FastAPI · TypeScript · Next.js · LangChain · Redis · PostgreSQL.</text>
   <text class="mono rise a3" x="48" y="88" font-size="15" fill="var(--muted)">drawn to projects where AI meets systems engineering: AST-grounded RAG, low-latency telemetry, and real-time UX.</text>
 
   <line class="rise a4" x1="48" y1="116" x2="952" y2="116" stroke="var(--rule)" stroke-width="1" opacity=".5"/>

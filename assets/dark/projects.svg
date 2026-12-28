@@ -15,7 +15,7 @@
 
   <g class="mono">
     <g class="row r1" transform="translate(0 16)">
-      <text class="title" x="48" y="24">01 / DEVLENS AI — Codebase Explorer</text>
+      <text class="title" x="48" y="24">01 / DEVLENS AI: Codebase Explorer</text>
       <text class="date" x="952" y="24" text-anchor="end">NOV '26</text>
       <text class="copy" x="48" y="48">Processed 100MB GitHub repositories with 500+ files in under 3 minutes via a 5-stage async ingestion pipeline</text>
       <text class="copy" x="48" y="64">built with FastAPI, Celery, Redis, and PostgreSQL using parallel workers, retry logic, and rate-limit handling.</text>
@@ -25,7 +25,7 @@
       <line class="rule" x1="48" y1="130" x2="952" y2="130"/>
     </g>
     <g class="row r2" transform="translate(0 160)">
-      <text class="title" x="48" y="24">02 / LANTERN — Open Source Node.js APM Platform</text>
+      <text class="title" x="48" y="24">02 / LANTERN: Open Source Node.js APM Platform</text>
       <text class="date" x="952" y="24" text-anchor="end">MAR '26</text>
       <text class="copy" x="48" y="48">Kept telemetry collector response times under 10ms while tracking latency, throughput (RPM), error rates,</text>
       <text class="copy" x="48" y="64">and system health on an open-source Node.js APM platform backed by InfluxDB.</text>
@@ -35,7 +35,7 @@
       <line class="rule" x1="48" y1="130" x2="952" y2="130"/>
     </g>
     <g class="row r3" transform="translate(0 304)">
-      <text class="title" x="48" y="24">03 / VOXA — Real-Time Collaborative Workspace</text>
+      <text class="title" x="48" y="24">03 / VOXA: Real-Time Collaborative Workspace</text>
       <text class="date" x="952" y="24" text-anchor="end">JAN '26</text>
       <text class="copy" x="48" y="48">Built a full-stack collaborative workspace supporting multi-user drawing and peer-to-peer voice calls</text>
       <text class="copy" x="48" y="64">by combining an infinite Fabric.js whiteboard with WebRTC audio channels on the MERN stack.</text>
