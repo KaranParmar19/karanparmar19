@@ -5,101 +5,88 @@
       --muted: #333333;
       --rule: #000000;
       --grid: rgba(0, 0, 0, 0.14);
-      --area: rgba(0, 0, 0, 0.10);
+      --area: rgba(0, 0, 0, 0.08);
     }
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
 
-    /* Stage 1 (0.0s to 2.75s): Left-to-right contribution graph sweep, then fades out cleanly */
+    /* Zero clipPath re-masking: pure pathLength stroke sweep + opacity/transform only, 0% CPU once settled */
     .stage-graph {
       opacity: 1;
-      animation: graphExit 0.55s cubic-bezier(0.4, 0, 0.2, 1) 2.25s forwards;
+      animation: graphOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.95s forwards;
     }
-    @keyframes graphExit {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-10px); }
+    @keyframes graphOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-8px); }
     }
 
     .graph-line {
-      stroke-dasharray: 1500;
-      stroke-dashoffset: 1500;
-      animation: sweepLine 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawSweep 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
-    @keyframes sweepLine {
+    @keyframes drawSweep {
       to { stroke-dashoffset: 0; }
     }
 
-    .graph-area-reveal {
-      transform-box: fill-box;
-      transform-origin: left center;
-      transform: scaleX(0);
-      animation: sweepArea 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    .graph-area {
+      opacity: 0;
+      animation: areaIn 1.1s ease-out 0.55s forwards;
     }
-    @keyframes sweepArea {
-      to { transform: scaleX(1); }
+    @keyframes areaIn {
+      to { opacity: 1; }
     }
 
     .progress-bar {
       transform-box: fill-box;
       transform-origin: left center;
       transform: scaleX(0);
-      animation: sweepArea 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      animation: sweepBar 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+    @keyframes sweepBar {
+      to { transform: scaleX(1); }
     }
 
-    /* Stage 2 (2.65s onward): Real profile pops up smoothly once the graph completes */
     .stage-profile {
       opacity: 0;
-      transform: translateY(18px);
-      animation: profilePop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.65s forwards;
+      transform: translateY(14px);
+      animation: profilePop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 2.25s forwards;
     }
     @keyframes profilePop {
-      0% { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .profile-rule {
-      stroke-dasharray: 920;
-      stroke-dashoffset: 920;
-      animation: drawRule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
-    }
-    @keyframes drawRule {
-      to { stroke-dashoffset: 0; }
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawSweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.38s forwards;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .stage-graph { animation: none; opacity: 0; }
-      .graph-line, .graph-area-reveal, .progress-bar { animation: none; }
+      .graph-line, .graph-area, .progress-bar { animation: none; }
       .stage-profile { animation: none; opacity: 1; transform: none; }
       .profile-rule { animation: none; stroke-dashoffset: 0; }
     }
   </style>
 
-  <defs>
-    <clipPath id="sweep-clip-l">
-      <rect class="graph-area-reveal" x="48" y="84" width="904" height="252"/>
-    </clipPath>
-  </defs>
-
-  <!-- STAGE 1: Left-to-right animated telemetry graph -->
+  <!-- STAGE 1: Silky left-to-right smooth Bezier graph sweep -->
   <g class="stage-graph">
     <text class="mono" x="48" y="54" font-size="11" letter-spacing="3" fill="var(--muted)">CONTRIBUTION GRAPH</text>
     <text class="mono" x="952" y="54" font-size="11" letter-spacing="2.5" fill="var(--muted)" text-anchor="end">1,098 CONTRIBUTIONS (LAST 12 MONTHS)</text>
     <line x1="48" y1="68" x2="952" y2="68" stroke="var(--grid)" stroke-width="1"/>
 
-    <!-- Grid lines -->
-    <line x1="48" y1="128" x2="952" y2="128" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
-    <line x1="48" y1="192" x2="952" y2="192" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
-    <line x1="48" y1="256" x2="952" y2="256" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 5"/>
+    <line x1="48" y1="132" x2="952" y2="132" stroke="var(--grid)" stroke-width="1"/>
+    <line x1="48" y1="196" x2="952" y2="196" stroke="var(--grid)" stroke-width="1"/>
+    <line x1="48" y1="260" x2="952" y2="260" stroke="var(--grid)" stroke-width="1"/>
     <line x1="48" y1="320" x2="952" y2="320" stroke="var(--rule)" stroke-width="1" opacity="0.35"/>
 
-    <!-- Shaded area swept left-to-right -->
-    <path clip-path="url(#sweep-clip-l)" fill="var(--area)"
-      d="M48,318 L112,306 L176,312 L240,286 L304,296 L368,252 L432,272 L496,214 L560,240 L624,188 L688,204 L752,152 L816,174 L880,104 L952,138 L952,320 L48,320 Z"/>
+    <path class="graph-area" fill="var(--area)"
+      d="M48,316 C110,308 160,312 220,288 C280,264 330,292 396,250 C462,208 510,238 580,192 C650,146 700,196 772,144 C832,102 885,112 952,130 L952,320 L48,320 Z"/>
 
-    <!-- Crisp curve drawing left-to-right -->
-    <path class="graph-line" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"
-      d="M48,318 L112,306 L176,312 L240,286 L304,296 L368,252 L432,272 L496,214 L560,240 L624,188 L688,204 L752,152 L816,174 L880,104 L952,138"/>
+    <path class="graph-line" pathLength="1000" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"
+      d="M48,316 C110,308 160,312 220,288 C280,264 330,292 396,250 C462,208 510,238 580,192 C650,146 700,196 772,144 C832,102 885,112 952,130"/>
 
-    <!-- Month labels -->
     <g class="mono" font-size="10" fill="var(--muted)" letter-spacing="1.5">
       <text x="48"  y="344">JAN</text>
       <text x="200" y="344">MAR</text>
@@ -110,14 +97,13 @@
       <text x="952" y="344" text-anchor="end">DEC</text>
     </g>
 
-    <!-- Bottom sweep progress hairline -->
     <rect x="48" y="366" width="904" height="2" fill="var(--grid)"/>
     <rect class="progress-bar" x="48" y="366" width="904" height="2" fill="var(--ink)"/>
   </g>
 
-  <!-- STAGE 2: Real profile pops up once the graph completes -->
+  <!-- STAGE 2: Real profile pops up smoothly once the sweep finishes -->
   <g class="stage-profile">
-    <line class="profile-rule" x1="48" y1="58" x2="952" y2="58" stroke="var(--rule)" stroke-width="1"/>
+    <line class="profile-rule" pathLength="1000" x1="48" y1="58" x2="952" y2="58" stroke="var(--rule)" stroke-width="1"/>
     <text class="mono" fill="var(--muted)" x="48" y="44" font-size="11" letter-spacing="3">PUNE, INDIA</text>
     <text class="mono" fill="var(--muted)" x="952" y="44" font-size="11" letter-spacing="3" text-anchor="end">LPU · B.TECH CSE · 2023 / 2027</text>
 
@@ -127,7 +113,7 @@
     <text class="mono" fill="var(--ink)" x="48" y="264" font-size="13.5">Building async Python pipelines, Node.js telemetry tools, and real-time web apps.</text>
     <text class="mono" fill="var(--muted)" x="48" y="292" font-size="13">DevLens AI · Lantern APM · Voxa · 450+ LeetCode (122-day active streak)</text>
 
-    <line class="profile-rule" x1="48" y1="344" x2="952" y2="344" stroke="var(--rule)" stroke-width="1"/>
+    <line class="profile-rule" pathLength="1000" x1="48" y1="344" x2="952" y2="344" stroke="var(--rule)" stroke-width="1"/>
     <text class="mono" fill="var(--muted)" x="48" y="376" font-size="11" letter-spacing="2.2">PYTHON · TYPESCRIPT · FASTAPI · NEXT.JS · REDIS · POSTGRESQL</text>
     <text class="mono" fill="var(--ink)" x="952" y="376" font-size="11" letter-spacing="2.5" text-anchor="end">OPEN TO INTERNSHIPS</text>
   </g>
