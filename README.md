@@ -24,7 +24,7 @@
 <a href="https://github.com/KaranParmar19/Lantern"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LANTERN-GITHUB-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/LANTERN-GITHUB-ffffff?style=flat-square" alt="Lantern GitHub"/></picture></a>
 <a href="https://lantern-dashboard.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LANTERN-LIVE-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/LANTERN-LIVE-ffffff?style=flat-square" alt="Lantern Live"/></picture></a>
 <a href="https://github.com/KaranParmar19/Voxa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/VOXA-GITHUB-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/VOXA-GITHUB-ffffff?style=flat-square" alt="Voxa GitHub"/></picture></a>
-<a href="https://voxa-client-77mw.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/VOXA-LIVE-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/VOXA-LIVE-ffffff?style=flat-square" alt="Voxa Live"/></picture></a>
+<a href="https://voxa.kp5336464.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/VOXA-LIVE-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/VOXA-LIVE-ffffff?style=flat-square" alt="Voxa Live"/></picture></a>
 
 </div>
 
